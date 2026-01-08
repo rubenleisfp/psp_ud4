@@ -47,6 +47,26 @@ public class ProductApiCallerImpl implements ProductApiCaller {
 		return getProductsPage(request);
 	}
 
+    /**
+     * Hace la llamada de la request y devuelve un ProductPage
+     *
+     * @param request
+     * @return
+     * @throws IOException
+     * @throws InterruptedException
+     * @throws ApiCallException
+     */
+    private ProductPage getProductsPage(HttpRequest request)
+            throws IOException, InterruptedException, ApiCallException {
+        HttpResponse<String> response = null;
+
+        response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        handleResponse(response);
+        ProductPage productPage = objectMapper.readValue(response.body(), ProductPage.class);
+        return productPage;
+    }
+
+
 	/**
 	 * Obtiene un producto a partir de su id
 	 *
@@ -83,24 +103,7 @@ public class ProductApiCallerImpl implements ProductApiCaller {
 		return product;
 	}
 
-	/**
-	 * Hace la llamada de la request y devuelve un ProductPage
-	 *
-	 * @param request
-	 * @return
-	 * @throws IOException
-	 * @throws InterruptedException
-	 * @throws ApiCallException
-	 */
-	private ProductPage getProductsPage(HttpRequest request)
-			throws IOException, InterruptedException, ApiCallException {
-		HttpResponse<String> response = null;
 
-		response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-		handleResponse(response);
-		ProductPage productPage = objectMapper.readValue(response.body(), ProductPage.class);
-		return productPage;
-	}
 
 	/**
 	 * Busca un producto con su categoria

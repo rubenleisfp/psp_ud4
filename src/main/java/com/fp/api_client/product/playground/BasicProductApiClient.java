@@ -43,7 +43,25 @@ public class BasicProductApiClient {
 	 * @throws InterruptedException Si ocurre alguna excepcion de tipo InterruptedException durante la ejecucion de la peticion.
 	 */
 	public String getProduct(int id) {
-		throw new UnsupportedOperationException("A implementar por el alumno");
+        StringBuilder sb = new StringBuilder();
+        sb.append("https://dummyjson.com/products/");
+        sb.append(id);
+
+        https://dummyjson.com/products/3
+        try {
+
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(sb.toString()))
+                    .GET()
+                    .build();
+            HttpResponse<String> respuesta = client.send(request, HttpResponse.BodyHandlers.ofString());
+            //System.out.println(respuesta.body());
+            return respuesta.body();
+        } catch (IOException | InterruptedException e) {
+           throw new RuntimeException(e);
+        }
+
 	}
 
 	/**

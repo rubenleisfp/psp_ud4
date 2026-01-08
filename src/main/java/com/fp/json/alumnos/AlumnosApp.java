@@ -19,17 +19,29 @@ public class AlumnosApp {
     }
 
     private static List<Alumno> getAlumnos() throws IOException {
-        throw new UnsupportedOperationException("A implementar por el alumno");
-
+        ObjectMapper objectMapper = new ObjectMapper();
+        List<Alumno> alumnos = objectMapper.readValue(new File("src/main/resources/json/alumnos/alumnos_asignaturas.json"), new TypeReference<List<Alumno>>(){});
+        return alumnos;
     }
 
     private static void mostrarAlumnos(List<Alumno> alumnos) {
-        throw new UnsupportedOperationException("A implementar por el alumno");
-
+        for (Alumno alumno : alumnos) {
+            System.out.println(alumno);
+        }
     }
 
     private static void mostrarNotaMedia(List<Alumno> alumnos) {
-        throw new UnsupportedOperationException("A implementar por el alumno");
+        double suma = 0;
+        int contador = 0;
+        double media = 0;
+        for (Alumno alumno : alumnos) {
+            for (Asignatura asignatura : alumno.getAsignaturas()) {
+                suma += asignatura.getCalificacion();
+                contador++;
+            }
+        }
+        media = suma/ contador;
+        System.out.println("La media de la clase es: " + media);
     }
 
 
